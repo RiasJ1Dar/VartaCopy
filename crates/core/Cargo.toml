@@ -11,7 +11,7 @@ blake3.workspace = true
 thiserror.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-rusqlite = { version = "0.40", features = ["bundled", "serialize"] }
+rusqlite = { version = "0.44", features = ["bundled", "serialize"] }
 
 [dev-dependencies]
 tempfile.workspace = true

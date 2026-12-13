@@ -333,7 +333,7 @@ impl Journal {
         if !path.try_exists()? {
             // Serialize a complete initialized DB, then publish it atomically by handle.
             // A crash cannot expose a half-initialized default journal.
-            let memory = Connection::open_in_memory()?;
+            let mut memory = Connection::open_in_memory()?;
             memory.execute_batch(SCHEMA)?;
             memory.execute_batch(dispatch::SCHEMA)?;
             memory.execute_batch(operations::SCHEMA)?;
